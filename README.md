@@ -1,16 +1,13 @@
-# 📚 Bibliothèque ISET — Gestion de bibliothèque et emprunt de livres
+# Bibliothèque ISET — Gestion de bibliothèque et emprunt de livres
 
 Application web développée avec **Symfony** pour gérer une bibliothèque universitaire : catalogue de livres, réservations, emprunts et retours, avec deux espaces (agent de bibliothèque et étudiant) et un **agent IA** intégré via `symfony/ai-bundle`.
 
-> Mini-projet — Atelier Framework Web Avancé  
-> Institut Supérieur des Études Technologiques de Sfax — Département Technologies de l'Informatique  
-> Classe MP DSIR – GLNT 21 et 22 — Semestre 1, 2026/2027
 
 ---
 
-## ✨ Fonctionnalités
+## Fonctionnalités
 
-### 👨‍💼 Agent de bibliothèque (`ROLE_AGENT`)
+### Agent de bibliothèque (`ROLE_AGENT`)
 - Tableau de bord : nombre de livres, catégories, auteurs, éditeurs, réservations actives, emprunts en cours, retards, derniers emprunts.
 - CRUD complet : **catégories, éditeurs, auteurs, livres**.
 - Consulter les **réservations actives** et **enregistrer l'emprunt** (un livre non réservé ne peut pas être emprunté).
@@ -25,7 +22,7 @@ Application web développée avec **Symfony** pour gérer une bibliothèque univ
 - **Réserver** un livre : la réservation est **annulée automatiquement après 24 h** si le livre n'est pas emprunté.
 - Consulter et annuler ses réservations.
 
-### 🤖 Agents IA (Symfony AI + Ollama)
+### Agents IA (Symfony AI + Ollama)
 | Agent | Rôle |
 | --- | --- |
 | **Analyse du catalogue** (espace agent) | Répond aux questions sur la répartition par catégorie, les éditeurs les plus représentés, les statistiques et les catégories peu couvertes. |
@@ -33,7 +30,7 @@ Application web développée avec **Symfony** pour gérer une bibliothèque univ
 
 ---
 
-## 🛠️ Technologies
+## Technologies
 
 - PHP **8.3+**, Symfony, Doctrine ORM, Twig, Symfony Security (CSRF activé)
 - MariaDB / MySQL (XAMPP)
@@ -43,7 +40,7 @@ Application web développée avec **Symfony** pour gérer une bibliothèque univ
 
 ---
 
-## 🚀 Installation
+## Installation
 
 ### Prérequis
 PHP 8.3+, Composer, Symfony CLI, MySQL/MariaDB (par exemple XAMPP) et, pour les agents IA, [Ollama](https://ollama.com).
@@ -118,7 +115,7 @@ ai:
 
 ---
 
-## 🧱 Modèle de données
+## Modèle de données
 
 - **User** : email, roles, password, nom, prenom
 - **Categorie** : libelle, description
@@ -132,7 +129,7 @@ ai:
 
 ---
 
-## 📂 Structure principale
+## Structure principale
 
 ```
 src/
@@ -152,14 +149,13 @@ public/assets/            # Fichiers statiques SB Admin 2
 
 ---
 
-## 🔒 Sécurité
+## Sécurité
 
 - Authentification par formulaire, mots de passe hachés, protection CSRF sur toutes les actions `POST`.
 - `access_control` : les pages de gestion (`/livre`, `/categorie`, `/editeur`, `/auteur`, `/gestion`, `/dashboard`) sont réservées à `ROLE_AGENT` ; le catalogue et les réservations à `ROLE_ETUDIANT`.
 
 ---
 
-## 👤 Auteur
+## Auteur
 
-**[Votre nom]** — [Votre classe / groupe]  
-Encadrant : Faiez CHARFI
+**Salim Omri**  
