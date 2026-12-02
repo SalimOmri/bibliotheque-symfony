@@ -1,0 +1,48 @@
+{% extends 'admin/base.html.twig' %}
+
+{% block title %}Tableau de bord{% endblock %}
+
+{% block body %}
+    <h1 class="h3 mb-4 text-gray-800">Tableau de bord</h1>
+
+    {# Chaque carte : [titre, icône, couleur, lien] #}
+    {% set cartes = {
+        'livres':       ['Livres',               'book',          'primary', path('app_livre_index')],
+        'categories':   ['Catégories',           'tags',          'success', path('app_categorie_index')],
+        'auteurs':      ['Auteurs',              'pen-nib',       'info',    path('app_auteur_index')],
+        'editeurs':     ['Éditeurs',             'building',      'warning', path('app_editeur_index')],
+        'reservations': ['Réservations actives', 'bookmark',      'danger',  path('gestion_reservations')],
+        'emprunts':     ['Emprunts en cours',    'exchange-alt',  'primary', path('gestion_non_retournes')],
+        'etudiants':    ['Étudiants',            'users',         'success', path('gestion_utilisateurs')]
+    } %}
+
+    <div class="row">
+        {% for cle, carte in cartes %}
+            <div class="col-xl-3 col-md-6 mb-4">
+                <a href="{{ carte[3] }}" class="text-decoration-none">
+                    <div class="card border-left-{{ carte[2] }} shadow h-100 py-2">
+                        <div class="card-body">
+                            <div class="row no-gutters align-items-center">
+                                <div class="col mr-2">
+                                    <div class="text-xs font-weight-bold text-{{ carte[2] }} text-uppercase mb-1">{{ carte[0] }}</div>
+                                    <div class="h5 mb-0 font-weight-bold text-gray-800">{{ counts[cle] }}</div>
+                                </div>
+                                <div class="col-auto">
+                                    <i class="fas fa-{{ carte[1] }} fa-2x text-gray-300"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </a>
+            </div>
+        {% endfor %}
+    </div>
+
+    {% if counts.retards > 0 %}
+        <div class="alert alert-danger">
+            <i class="fas fa-exclamation-triangle"></i>
+            {{ counts.retards }} livre(s) en retard de retour.
+            <a href="{{ path('gestion_non_retournes') }}" class="alert-link">Voir la liste</a>
+        </div>
+    {% endif %}
+{% endblock %}

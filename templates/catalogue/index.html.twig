@@ -1,0 +1,92 @@
+{% extends 'admin/base.html.twig' %}
+
+{% block title %}Catalogue{% endblock %}
+
+{% block body %}
+    <h1 class="h3 mb-4 text-gray-800">Catalogue</h1>
+
+    {# ===== Recherche ===== #}
+    <div class="card shadow mb-4">
+        <div class="card-body">
+            <form method="get" class="row">
+                <div class="col-lg-3 mb-2">
+                    <input class="form-control" name="titre" value="{{ filtres.titre }}" placeholder="Titre">
+                </div>
+                <div class="col-lg-3 mb-2">
+                    <select class="form-control" name="categorie">
+                        <option value="">Toutes catégories</option>
+                        {% for c in categories %}
+                            <option value="{{ c.id }}" {{ filtres.categorie == c.id ? 'selected' : '' }}>{{ c.libelle }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="col-lg-3 mb-2">
+                    <select class="form-control" name="auteur">
+                        <option value="">Tous auteurs</option>
+                        {% for a in auteurs %}
+                            <option value="{{ a.id }}" {{ filtres.auteur == a.id ? 'selected' : '' }}>{{ a.prenom }} {{ a.nom }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="col-lg-2 mb-2">
+                    <select class="form-control" name="editeur">
+                        <option value="">Tous éditeurs</option>
+                        {% for e in editeurs %}
+                            <option value="{{ e.id }}" {{ filtres.editeur == e.id ? 'selected' : '' }}>{{ e.nom }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="col-lg-1 mb-2">
+                    <button class="btn btn-primary btn-block"><i class="fas fa-search"></i></button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    {# ===== Liste des livres ===== #}
+    <div class="row">
+        {% for livre in livres %}
+            {% set dispo = disponibilite[livre.id] %}
+            <div class="col-xl-4 col-md-6 mb-4">
+                <div class="card shadow h-100">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between">
+                            <h5 class="font-weight-bold text-primary">{{ livre.titre }}</h5>
+                            <span class="badge badge-{{ dispo > 0 ? 'success' : 'danger' }} align-self-start">
+                                {{ dispo }} disponible(s)
+                            </span>
+                        </div>
+
+                        <p class="small text-muted mb-2">
+                            {% for a in livre.auteurs %}{{ a.prenom }} {{ a.nom }}{% if not loop.last %}, {% endif %}{% endfor %}
+                            · {{ livre.editeur.nom }} · {{ livre.categorie.libelle }}
+                        </p>
+
+                        <div class="small mb-3">
+                            ISBN {{ livre.isbn }}
+                            {% if livre.annee %} · {{ livre.annee }}{% endif %}
+                            {% if livre.nbPages %} · {{ livre.nbPages }} pages{% endif %}
+                        </div>
+
+                        {% if livre.id in reservees %}
+                            <button class="btn btn-outline-info btn-sm" disabled>
+                                <i class="fas fa-check"></i> Déjà réservé
+                            </button>
+                        {% elseif dispo > 0 %}
+                            <form method="post" action="{{ path('catalogue_reserver', {id: livre.id}) }}">
+                                <input type="hidden" name="_token" value="{{ csrf_token('reserver' ~ livre.id) }}">
+                                <button class="btn btn-primary btn-sm">
+                                    <i class="fas fa-bookmark"></i> Réserver 24 h
+                                </button>
+                            </form>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        {% else %}
+            <div class="col-12">
+                <div class="alert alert-info">Aucun livre ne correspond aux critères.</div>
+            </div>
+        {% endfor %}
+    </div>
+{% endblock %}

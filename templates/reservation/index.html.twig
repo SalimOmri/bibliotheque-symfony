@@ -1,0 +1,51 @@
+{% extends 'admin/base.html.twig' %}
+
+{% block title %}Mes réservations{% endblock %}
+
+{% block body %}
+    <h1 class="h3 mb-2 text-gray-800">Mes réservations</h1>
+    <p class="mb-4">Une réservation non retirée à la bibliothèque est annulée automatiquement après 24 h.</p>
+
+    <div class="card shadow">
+        <div class="card-body">
+            <table class="table table-bordered datatable">
+                <thead>
+                    <tr>
+                        <th>Livre</th>
+                        <th>Date</th>
+                        <th>Expiration</th>
+                        <th>Statut</th>
+                        <th class="no-sort">Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for reservation in reservations %}
+                        <tr>
+                            <td>{{ reservation.livre.titre }}</td>
+                            <td>{{ reservation.dateReservation|date('d/m/Y H:i') }}</td>
+                            <td>{{ reservation.dateExpiration|date('d/m/Y H:i') }}</td>
+                            <td>
+                                {% if reservation.statut == 'active' %}
+                                    <span class="badge badge-success">Active</span>
+                                {% elseif reservation.statut == 'empruntee' %}
+                                    <span class="badge badge-primary">Empruntée</span>
+                                {% else %}
+                                    <span class="badge badge-secondary">Annulée</span>
+                                {% endif %}
+                            </td>
+                            <td>
+                                {% if reservation.statut == 'active' %}
+                                    <form method="post" action="{{ path('reservation_annuler', {id: reservation.id}) }}"
+                                          onsubmit="return confirm('Annuler cette réservation ?')">
+                                        <input type="hidden" name="_token" value="{{ csrf_token('annuler' ~ reservation.id) }}">
+                                        <button class="btn btn-danger btn-sm">Annuler</button>
+                                    </form>
+                                {% endif %}
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+{% endblock %}

@@ -1,0 +1,52 @@
+{% extends 'admin/base.html.twig' %}
+
+{% block title %}Éditeurs{% endblock %}
+
+{% block body %}
+    <div class="d-sm-flex align-items-center justify-content-between mb-4">
+        <h1 class="h3 mb-0 text-gray-800">Éditeurs</h1>
+        <a class="btn btn-primary" href="{{ path('app_editeur_new') }}">
+            <i class="fas fa-plus"></i> Ajouter
+        </a>
+    </div>
+
+    <div class="card shadow">
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-bordered datatable">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Nom</th>
+                            <th>Pays</th>
+                            <th>Téléphone</th>
+                            <th class="no-sort">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for editeur in editeurs %}
+                            <tr>
+                                <td>{{ editeur.id }}</td>
+                                <td>{{ editeur.nom }}</td>
+                                <td>{{ editeur.pays }}</td>
+                                <td>{{ editeur.telephone }}</td>
+                                <td class="text-nowrap">
+                                    <a class="btn btn-sm btn-warning" href="{{ path('app_editeur_edit', {'id': editeur.id}) }}">
+                                        <i class="fas fa-edit"></i>
+                                    </a>
+                                    <form class="d-inline" method="post" action="{{ path('app_editeur_delete', {'id': editeur.id}) }}"
+                                          onsubmit="return confirm('Confirmer la suppression ?')">
+                                        <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ editeur.id) }}">
+                                        <button class="btn btn-sm btn-danger">
+                                            <i class="fas fa-trash"></i>
+                                        </button>
+                                    </form>
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+{% endblock %}

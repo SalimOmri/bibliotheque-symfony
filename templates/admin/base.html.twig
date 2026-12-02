@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <title>{% block title %}Bibliothèque ISET{% endblock %}</title>
+
+    <link href="{{ asset('assets/vendor/fontawesome-free/css/all.min.css') }}" rel="stylesheet">
+    <link href="{{ asset('assets/css/sb-admin-2.min.css') }}" rel="stylesheet">
+    <link href="{{ asset('assets/vendor/datatables/dataTables.bootstrap4.min.css') }}" rel="stylesheet">
+    {% block stylesheets %}{% endblock %}
+</head>
+
+<body id="page-top">
+<div id="wrapper">
+
+    {# ===== Menu latéral ===== #}
+    <ul class="navbar-nav bg-gradient-primary sidebar sidebar-dark accordion" id="accordionSidebar">
+
+        <a class="sidebar-brand d-flex align-items-center justify-content-center" href="{{ path('app_home') }}">
+            <div class="sidebar-brand-icon">
+                <i class="fas fa-book-open"></i>
+            </div>
+            <div class="sidebar-brand-text mx-3">Biblio ISET</div>
+        </a>
+
+        <hr class="sidebar-divider my-0">
+
+        {% if is_granted('ROLE_AGENT') %}
+            <li class="nav-item">
+                <a class="nav-link" href="{{ path('app_dashboard') }}">
+                    <i class="fas fa-fw fa-tachometer-alt"></i>
+                    <span>Tableau de bord</span>
+                </a>
+            </li>
+
+            <hr class="sidebar-divider">
+            <div class="sidebar-heading">Gestion</div>
+
+            <li class="nav-item">
+                <a class="nav-link" href="{{ path('app_livre_index') }}">
+                    <i class="fas fa-fw fa-book"></i>
+                    <span>Livres</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="{{ path('app_categorie_index') }}">
+                    <i class="fas fa-fw fa-tags"></i>
+                    <span>Catégories</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="{{ path('app_auteur_index') }}">
+                    <i class="fas fa-fw fa-pen-nib"></i>
+                    <span>Auteurs</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="{{ path('app_editeur_index') }}">
+                    <i class="fas fa-fw fa-building"></i>
+                    <span>Éditeurs</span>
+                </a>
+            </li>
+
+            <hr class="sidebar-divider">
+            <div class="sidebar-heading">Prêts</div>
+
+            <li class="nav-item">
+                <a class="nav-link" href="{{ path('gestion_reservations') }}">
+                    <i class="fas fa-fw fa-bookmark"></i>
+                    <span>Réservations</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="{{ path('gestion_emprunts') }}">
+                    <i class="fas fa-fw fa-exchange-alt"></i>
+                    <span>Emprunts / Retours</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="{{ path('gestion_non_retournes') }}">
+                    <i class="fas fa-fw fa-exclamation-circle"></i>
+                    <span>Non retournés</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="{{ path('gestion_utilisateurs') }}">
+                    <i class="fas fa-fw fa-users"></i>
+                    <span>Utilisateurs</span>
+                </a>
+            </li>
+
+            <hr class="sidebar-divider">
+            <div class="sidebar-heading">Intelligence artificielle</div>
+
+            <li class="nav-item">
+                <a class="nav-link" href="{{ path('gestion_assistant') }}">
+                    <i class="fas fa-fw fa-robot"></i>
+                    <span>Assistant catalogue</span>
+                </a>
+            </li>
+        {% else %}
+            <div class="sidebar-heading">Espace étudiant</div>
+
+            <li class="nav-item">
+                <a class="nav-link" href="{{ path('catalogue_index') }}">
+                    <i class="fas fa-fw fa-book"></i>
+                    <span>Catalogue</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="{{ path('catalogue_recommandations') }}">
+                    <i class="fas fa-fw fa-magic"></i>
+                    <span>Recommandations IA</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="{{ path('reservation_index') }}">
+                    <i class="fas fa-fw fa-bookmark"></i>
+                    <span>Mes réservations</span>
+                </a>
+            </li>
+        {% endif %}
+    </ul>
+
+    {# ===== Contenu ===== #}
+    <div id="content-wrapper" class="d-flex flex-column">
+        <div id="content">
+
+            <nav class="navbar navbar-expand navbar-light bg-white topbar mb-4 static-top shadow">
+                <button id="sidebarToggleTop" class="btn btn-link d-md-none rounded-circle mr-3">
+                    <i class="fa fa-bars"></i>
+                </button>
+
+                <ul class="navbar-nav ml-auto">
+                    <li class="nav-item d-flex align-items-center">
+                        {% if app.user %}
+                            <span class="mr-3 text-gray-600 small">{{ app.user.prenom }} {{ app.user.nom }}</span>
+                            <a class="btn btn-sm btn-outline-danger" href="{{ path('app_logout') }}">
+                                <i class="fas fa-sign-out-alt"></i> Déconnexion
+                            </a>
+                        {% endif %}
+                    </li>
+                </ul>
+            </nav>
+
+            <div class="container-fluid">
+                {% for type, messages in app.flashes %}
+                    {% for message in messages %}
+                        <div class="alert alert-{{ type }} alert-dismissible fade show">
+                            {{ message }}
+                            <button type="button" class="close" data-dismiss="alert">&times;</button>
+                        </div>
+                    {% endfor %}
+                {% endfor %}
+
+                {% block body %}{% endblock %}
+            </div>
+        </div>
+
+        <footer class="sticky-footer bg-white">
+            <div class="container my-auto">
+                <div class="copyright text-center my-auto">
+                    <span>Bibliothèque ISET</span>
+                </div>
+            </div>
+        </footer>
+    </div>
+</div>
+
+<script src="{{ asset('assets/vendor/jquery/jquery.min.js') }}"></script>
+<script src="{{ asset('assets/vendor/bootstrap/js/bootstrap.bundle.min.js') }}"></script>
+<script src="{{ asset('assets/vendor/jquery-easing/jquery.easing.min.js') }}"></script>
+<script src="{{ asset('assets/js/sb-admin-2.min.js') }}"></script>
+<script src="{{ asset('assets/vendor/datatables/jquery.dataTables.min.js') }}"></script>
+<script src="{{ asset('assets/vendor/datatables/dataTables.bootstrap4.min.js') }}"></script>
+<script>
+    $(function () {
+        $('.datatable').DataTable({
+            pageLength: 10,
+            columnDefs: [{ orderable: false, targets: 'no-sort' }],
+            language: {
+                search: 'Rechercher :',
+                lengthMenu: 'Afficher _MENU_ entrées',
+                info: 'Lignes _START_ à _END_ sur _TOTAL_',
+                infoEmpty: 'Aucune ligne',
+                zeroRecords: 'Aucun résultat trouvé',
+                emptyTable: 'Aucune donnée disponible',
+                paginate: { previous: 'Préc.', next: 'Suiv.' }
+            }
+        });
+    });
+</script>
+{% block javascripts %}{% endblock %}
+</body>
+</html>

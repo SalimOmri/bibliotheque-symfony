@@ -1,0 +1,50 @@
+{% extends 'admin/base.html.twig' %}
+
+{% block title %}Auteurs{% endblock %}
+
+{% block body %}
+    <div class="d-sm-flex align-items-center justify-content-between mb-4">
+        <h1 class="h3 mb-0 text-gray-800">Auteurs</h1>
+        <a class="btn btn-primary" href="{{ path('app_auteur_new') }}">
+            <i class="fas fa-plus"></i> Ajouter
+        </a>
+    </div>
+
+    <div class="card shadow">
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-bordered datatable">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Nom</th>
+                            <th>Prénom</th>
+                            <th class="no-sort">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for auteur in auteurs %}
+                            <tr>
+                                <td>{{ auteur.id }}</td>
+                                <td>{{ auteur.nom }}</td>
+                                <td>{{ auteur.prenom }}</td>
+                                <td class="text-nowrap">
+                                    <a class="btn btn-sm btn-warning" href="{{ path('app_auteur_edit', {'id': auteur.id}) }}">
+                                        <i class="fas fa-edit"></i>
+                                    </a>
+                                    <form class="d-inline" method="post" action="{{ path('app_auteur_delete', {'id': auteur.id}) }}"
+                                          onsubmit="return confirm('Confirmer la suppression ?')">
+                                        <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ auteur.id) }}">
+                                        <button class="btn btn-sm btn-danger">
+                                            <i class="fas fa-trash"></i>
+                                        </button>
+                                    </form>
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+{% endblock %}

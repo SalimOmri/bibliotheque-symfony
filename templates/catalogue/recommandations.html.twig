@@ -1,0 +1,175 @@
+{% extends 'admin/base.html.twig' %}
+
+{% block title %}Recommandations de livres{% endblock %}
+
+{% block stylesheets %}
+    <style>
+        .recommendation-hero {
+            background: linear-gradient(135deg, #253778 0%, #4e73df 58%, #36b9cc 100%);
+            border-radius: 1rem;
+            color: #fff;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .recommendation-hero::after {
+            border: 1px solid rgba(255, 255, 255, .18);
+            border-radius: 50%;
+            content: '';
+            height: 18rem;
+            position: absolute;
+            right: -5rem;
+            top: -8rem;
+            width: 18rem;
+        }
+
+        .recommendation-form {
+            background: rgba(255, 255, 255, .98);
+            border-radius: .75rem;
+            color: #5a5c69;
+            position: relative;
+            z-index: 1;
+        }
+
+        .recommendation-card {
+            border: 0;
+            border-radius: .85rem;
+            transition: transform .2s ease, box-shadow .2s ease;
+        }
+
+        .recommendation-card:hover {
+            box-shadow: 0 .75rem 1.5rem rgba(58, 59, 69, .12) !important;
+            transform: translateY(-3px);
+        }
+
+        .recommendation-number {
+            align-items: center;
+            background: #eef2ff;
+            border-radius: .65rem;
+            color: #4e73df;
+            display: flex;
+            flex: 0 0 2.5rem;
+            font-weight: 700;
+            height: 2.5rem;
+            justify-content: center;
+        }
+
+        .recommendation-reason {
+            background: #f8f9fc;
+            border-left: 3px solid #36b9cc;
+            border-radius: 0 .5rem .5rem 0;
+        }
+    </style>
+{% endblock %}
+
+{% block body %}
+    <section class="recommendation-hero shadow mb-4 p-4 p-lg-5">
+        <div class="row align-items-center">
+            <div class="col-lg-5 mb-4 mb-lg-0">
+                <div class="text-uppercase small font-weight-bold mb-2">Agent IA étudiant</div>
+                <h1 class="h2 font-weight-bold mb-3">Trouvez votre prochaine lecture</h1>
+                <p class="mb-0 text-white-50">
+                    Décrivez votre sujet, votre niveau ou le type de lecture souhaité. L'agent choisit uniquement parmi les livres de BIBLIO ISET.
+                </p>
+            </div>
+
+            <div class="col-lg-7">
+                <div class="recommendation-form shadow-sm p-4">
+                    <form method="post">
+                        <input type="hidden" name="_token" value="{{ csrf_token('recommandations') }}">
+
+                        <div class="form-group">
+                            <label for="question" class="font-weight-bold">Que souhaitez-vous lire ?</label>
+                            <textarea id="question" name="question" class="form-control" rows="4"
+                                      maxlength="{{ max_question_length }}" required
+                                      placeholder="Ex : Je débute en développement web et je cherche un livre accessible avec des exemples pratiques.">{{ question }}</textarea>
+                            <small class="form-text text-muted">Décrivez librement votre besoin en {{ max_question_length }} caractères maximum.</small>
+                        </div>
+
+                        <button class="btn btn-primary px-4" type="submit">
+                            <i class="fas fa-magic mr-1"></i> Obtenir mes recommandations
+                        </button>
+                    </form>
+
+                    <div class="mt-3">
+                        <span class="small text-muted mr-2">Suggestions :</span>
+                        {% for exemple in [
+                            'Un livre court pour découvrir la programmation',
+                            'Je cherche un ouvrage récent sur les bases de données',
+                            'Conseille-moi une lecture accessible sur les réseaux'
+                        ] %}
+                            <button type="button" class="btn btn-sm btn-outline-secondary mb-1 recommendation-example">{{ exemple }}</button>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    {% if erreur %}
+        <div class="alert alert-info shadow-sm">
+            <i class="fas fa-info-circle mr-1"></i> {{ erreur }}
+        </div>
+    {% endif %}
+
+    {% if recommendations %}
+        <div class="d-flex align-items-center justify-content-between mb-3">
+            <h2 class="h4 text-gray-800 mb-0">Livres recommandés</h2>
+            <span class="badge badge-primary badge-pill px-3 py-2">{{ recommendations|length }} résultat(s)</span>
+        </div>
+
+        <div class="row">
+            {% for recommendation in recommendations %}
+                {% set livre = recommendation.livre %}
+                <div class="col-xl-6 mb-4">
+                    <article class="card recommendation-card shadow-sm h-100">
+                        <div class="card-body p-4">
+                            <div class="d-flex align-items-start mb-3">
+                                <div class="recommendation-number mr-3">{{ loop.index }}</div>
+                                <div>
+                                    <h3 class="h5 font-weight-bold text-primary mb-1">{{ livre.titre }}</h3>
+                                    <div class="small text-muted">
+                                        {% for auteur in livre.auteurs %}
+                                            {{ auteur.prenom }} {{ auteur.nom }}{% if not loop.last %}, {% endif %}
+                                        {% else %}
+                                            Auteur non renseigné
+                                        {% endfor %}
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="mb-3">
+                                <span class="badge badge-light border mr-1">{{ livre.categorie.libelle }}</span>
+                                {% if livre.annee %}
+                                    <span class="badge badge-light border mr-1">{{ livre.annee }}</span>
+                                {% endif %}
+                                {% if livre.nbPages %}
+                                    <span class="badge badge-light border">{{ livre.nbPages }} pages</span>
+                                {% endif %}
+                            </div>
+
+                            <div class="recommendation-reason p-3 mb-3">
+                                <div class="small font-weight-bold text-info text-uppercase mb-1">Pourquoi ce livre ?</div>
+                                <p class="mb-0">{{ recommendation.raison }}</p>
+                            </div>
+
+                            <a class="btn btn-sm btn-outline-primary" href="{{ path('catalogue_index', {titre: livre.titre}) }}">
+                                <i class="fas fa-book-open mr-1"></i> Voir dans le catalogue
+                            </a>
+                        </div>
+                    </article>
+                </div>
+            {% endfor %}
+        </div>
+    {% endif %}
+{% endblock %}
+
+{% block javascripts %}
+    <script>
+        document.querySelectorAll('.recommendation-example').forEach(function (button) {
+            button.addEventListener('click', function () {
+                document.getElementById('question').value = button.textContent.trim();
+            });
+        });
+    </script>
+{% endblock %}

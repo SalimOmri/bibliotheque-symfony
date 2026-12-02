@@ -1,0 +1,16 @@
+{# Paramètres : title, form, back (URL de retour) #}
+<div class="d-sm-flex align-items-center justify-content-between mb-4">
+    <h1 class="h3 mb-0 text-gray-800">{{ title }}</h1>
+    <a class="btn btn-secondary" href="{{ back }}">Retour</a>
+</div>
+
+<div class="card shadow">
+    <div class="card-body">
+        {{ form_start(form) }}
+            {{ form_widget(form) }}
+            <button class="btn btn-primary">
+                <i class="fas fa-save"></i> Enregistrer
+            </button>
+        {{ form_end(form) }}
+    </div>
+</div>

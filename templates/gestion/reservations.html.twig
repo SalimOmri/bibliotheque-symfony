@@ -1,0 +1,51 @@
+{% extends 'admin/base.html.twig' %}
+
+{% block title %}Réservations{% endblock %}
+
+{% block body %}
+    <h1 class="h3 mb-2 text-gray-800">Réservations actives</h1>
+    <p class="mb-4">
+        Un livre non réservé ne peut pas être emprunté : l'emprunt se fait à partir d'une réservation.
+        Les réservations de plus de 24 h sont annulées automatiquement.
+    </p>
+
+    <div class="card shadow">
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-bordered datatable">
+                    <thead>
+                        <tr>
+                            <th>Livre</th>
+                            <th>Étudiant</th>
+                            <th>Réservé le</th>
+                            <th>Expire le</th>
+                            <th class="no-sort">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for reservation in reservations %}
+                            <tr>
+                                <td>{{ reservation.livre.titre }}</td>
+                                <td>
+                                    {{ reservation.etudiant.prenom }} {{ reservation.etudiant.nom }}
+                                    <br><small class="text-muted">{{ reservation.etudiant.email }}</small>
+                                </td>
+                                <td>{{ reservation.dateReservation|date('d/m/Y H:i') }}</td>
+                                <td>{{ reservation.dateExpiration|date('d/m/Y H:i') }}</td>
+                                <td>
+                                    <form method="post" action="{{ path('gestion_emprunter', {id: reservation.id}) }}"
+                                          onsubmit="return confirm('Enregistrer cet emprunt ?')">
+                                        <input type="hidden" name="_token" value="{{ csrf_token('emprunter' ~ reservation.id) }}">
+                                        <button class="btn btn-sm btn-success">
+                                            <i class="fas fa-hand-holding"></i> Enregistrer l'emprunt
+                                        </button>
+                                    </form>
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+{% endblock %}

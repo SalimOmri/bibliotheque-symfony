@@ -1,0 +1,11 @@
+{% extends 'admin/base.html.twig' %}
+
+{% block title %}Ajouter un livre{% endblock %}
+
+{% block body %}
+    {% include 'admin/_form_card.html.twig' with {
+        title: "Ajouter un livre",
+        form: form,
+        back: path('app_livre_index')
+    } %}
+{% endblock %}

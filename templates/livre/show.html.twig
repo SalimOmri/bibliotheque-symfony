@@ -1,0 +1,33 @@
+{% extends 'admin/base.html.twig' %}
+
+{% block title %}Livres{% endblock %}
+
+{% block body %}
+    <h1 class="h3 mb-4 text-gray-800">Détails</h1>
+
+    <div class="card shadow mb-4">
+        <div class="card-header py-3"><h6 class="m-0 font-weight-bold text-primary">Livres</h6></div>
+        <div class="card-body">
+            <table class="table table-bordered">
+                <tbody>
+                    <tr><th style="width:30%">Titre</th><td>{{ livre.titre }}</td></tr>
+                    <tr><th style="width:30%">ISBN</th><td>{{ livre.isbn }}</td></tr>
+                    <tr><th style="width:30%">Catégorie</th><td>{{ livre.categorie.libelle }}</td></tr>
+                    <tr><th style="width:30%">Éditeur</th><td>{{ livre.editeur.nom }}</td></tr>
+                    <tr><th style="width:30%">Auteurs</th><td>{% for a in livre.auteurs %}{{ a.prenom }} {{ a.nom }}{% if not loop.last %}, {% endif %}{% endfor %}</td></tr>
+                    <tr><th style="width:30%">Année</th><td>{{ livre.annee }}</td></tr>
+                    <tr><th style="width:30%">Nombre de pages</th><td>{{ livre.nbPages }}</td></tr>
+                    <tr><th style="width:30%">Exemplaires</th><td>{{ livre.nbExemplaires }}</td></tr>
+                    <tr><th style="width:30%">Prix</th><td>{{ livre.prix is not null ? livre.prix|number_format(2, ',', ' ') ~ ' DT' : '—' }}</td></tr>
+                    <tr><th style="width:30%">Description</th><td>{{ livre.description }}</td></tr>
+                </tbody>
+            </table>
+            <a href="{{ path('app_livre_index') }}" class="btn btn-secondary"><i class="fas fa-arrow-left"></i> Retour à la liste</a>
+            <a href="{{ path('app_livre_edit', {'id': livre.id}) }}" class="btn btn-warning"><i class="fas fa-edit"></i> Modifier</a>
+            <form method="post" action="{{ path('app_livre_delete', {'id': livre.id}) }}" class="d-inline" onsubmit="return confirm('Supprimer cet élément ?');">
+                                <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ livre.id) }}">
+                                <button class="btn btn-danger" title="Supprimer"><i class="fas fa-trash"></i> Supprimer</button>
+                            </form>
+        </div>
+    </div>
+{% endblock %}

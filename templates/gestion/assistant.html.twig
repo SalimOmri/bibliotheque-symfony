@@ -1,0 +1,61 @@
+{% extends 'admin/base.html.twig' %}
+
+{% block title %}Assistant catalogue{% endblock %}
+
+{% block body %}
+    <h1 class="h3 mb-2 text-gray-800">Assistant d'analyse du catalogue</h1>
+    <p class="mb-4">Posez une question en langage naturel sur le catalogue : répartition par catégorie, éditeurs les plus représentés, catégories peu couvertes...</p>
+
+    <div class="card shadow mb-4">
+        <div class="card-body">
+            <form method="post">
+                <input type="hidden" name="_token" value="{{ csrf_token('assistant') }}">
+
+                <div class="form-group">
+                    <label for="question">Votre question</label>
+                    <textarea id="question" name="question" class="form-control" rows="3"
+                              placeholder="Ex : Quelles catégories ont le moins de livres ?">{{ question }}</textarea>
+                </div>
+
+                <div class="mb-3">
+                    <small class="text-muted d-block mb-1">Exemples :</small>
+                    {% for exemple in [
+                        'Combien de livres y a-t-il par catégorie ?',
+                        'Quels sont les éditeurs les plus représentés ?',
+                        'Quelles catégories sont peu couvertes ?',
+                        'Donne-moi des statistiques générales sur le catalogue.'
+                    ] %}
+                        <button type="button" class="btn btn-sm btn-outline-secondary mb-1 exemple">{{ exemple }}</button>
+                    {% endfor %}
+                </div>
+
+                <button class="btn btn-primary">
+                    <i class="fas fa-paper-plane"></i> Envoyer
+                </button>
+            </form>
+        </div>
+    </div>
+
+    {% if erreur %}
+        <div class="alert alert-danger">{{ erreur }}</div>
+    {% endif %}
+
+    {% if reponse %}
+        <div class="card shadow border-left-success">
+            <div class="card-header py-3">
+                <h6 class="m-0 font-weight-bold text-success"><i class="fas fa-robot"></i> Réponse</h6>
+            </div>
+            <div class="card-body">{{ reponse|nl2br }}</div>
+        </div>
+    {% endif %}
+{% endblock %}
+
+{% block javascripts %}
+    <script>
+        document.querySelectorAll('.exemple').forEach(function (bouton) {
+            bouton.addEventListener('click', function () {
+                document.getElementById('question').value = bouton.textContent.trim();
+            });
+        });
+    </script>
+{% endblock %}

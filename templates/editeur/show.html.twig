@@ -1,0 +1,27 @@
+{% extends 'admin/base.html.twig' %}
+
+{% block title %}Éditeurs{% endblock %}
+
+{% block body %}
+    <h1 class="h3 mb-4 text-gray-800">Détails</h1>
+
+    <div class="card shadow mb-4">
+        <div class="card-header py-3"><h6 class="m-0 font-weight-bold text-primary">Éditeurs</h6></div>
+        <div class="card-body">
+            <table class="table table-bordered">
+                <tbody>
+                    <tr><th style="width:30%">Nom</th><td>{{ editeur.nom }}</td></tr>
+                    <tr><th style="width:30%">Pays</th><td>{{ editeur.pays }}</td></tr>
+                    <tr><th style="width:30%">Adresse</th><td>{{ editeur.adresse }}</td></tr>
+                    <tr><th style="width:30%">Téléphone</th><td>{{ editeur.telephone }}</td></tr>
+                </tbody>
+            </table>
+            <a href="{{ path('app_editeur_index') }}" class="btn btn-secondary"><i class="fas fa-arrow-left"></i> Retour à la liste</a>
+            <a href="{{ path('app_editeur_edit', {'id': editeur.id}) }}" class="btn btn-warning"><i class="fas fa-edit"></i> Modifier</a>
+            <form method="post" action="{{ path('app_editeur_delete', {'id': editeur.id}) }}" class="d-inline" onsubmit="return confirm('Supprimer cet élément ?');">
+                                <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ editeur.id) }}">
+                                <button class="btn btn-danger" title="Supprimer"><i class="fas fa-trash"></i> Supprimer</button>
+                            </form>
+        </div>
+    </div>
+{% endblock %}

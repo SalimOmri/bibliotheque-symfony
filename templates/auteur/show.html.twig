@@ -1,0 +1,26 @@
+{% extends 'admin/base.html.twig' %}
+
+{% block title %}Auteurs{% endblock %}
+
+{% block body %}
+    <h1 class="h3 mb-4 text-gray-800">Détails</h1>
+
+    <div class="card shadow mb-4">
+        <div class="card-header py-3"><h6 class="m-0 font-weight-bold text-primary">Auteurs</h6></div>
+        <div class="card-body">
+            <table class="table table-bordered">
+                <tbody>
+                    <tr><th style="width:30%">Nom</th><td>{{ auteur.nom }}</td></tr>
+                    <tr><th style="width:30%">Prénom</th><td>{{ auteur.prenom }}</td></tr>
+                    <tr><th style="width:30%">Biographie</th><td>{{ auteur.biographie }}</td></tr>
+                </tbody>
+            </table>
+            <a href="{{ path('app_auteur_index') }}" class="btn btn-secondary"><i class="fas fa-arrow-left"></i> Retour à la liste</a>
+            <a href="{{ path('app_auteur_edit', {'id': auteur.id}) }}" class="btn btn-warning"><i class="fas fa-edit"></i> Modifier</a>
+            <form method="post" action="{{ path('app_auteur_delete', {'id': auteur.id}) }}" class="d-inline" onsubmit="return confirm('Supprimer cet élément ?');">
+                                <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ auteur.id) }}">
+                                <button class="btn btn-danger" title="Supprimer"><i class="fas fa-trash"></i> Supprimer</button>
+                            </form>
+        </div>
+    </div>
+{% endblock %}

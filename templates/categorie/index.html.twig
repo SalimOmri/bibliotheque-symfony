@@ -1,0 +1,50 @@
+{% extends 'admin/base.html.twig' %}
+
+{% block title %}Catégories{% endblock %}
+
+{% block body %}
+    <div class="d-sm-flex align-items-center justify-content-between mb-4">
+        <h1 class="h3 mb-0 text-gray-800">Catégories</h1>
+        <a class="btn btn-primary" href="{{ path('app_categorie_new') }}">
+            <i class="fas fa-plus"></i> Ajouter
+        </a>
+    </div>
+
+    <div class="card shadow">
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-bordered datatable">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Libellé</th>
+                            <th>Description</th>
+                            <th class="no-sort">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for categorie in categories %}
+                            <tr>
+                                <td>{{ categorie.id }}</td>
+                                <td>{{ categorie.libelle }}</td>
+                                <td>{{ categorie.description|default('—')|slice(0, 80) }}</td>
+                                <td class="text-nowrap">
+                                    <a class="btn btn-sm btn-warning" href="{{ path('app_categorie_edit', {'id': categorie.id}) }}">
+                                        <i class="fas fa-edit"></i>
+                                    </a>
+                                    <form class="d-inline" method="post" action="{{ path('app_categorie_delete', {'id': categorie.id}) }}"
+                                          onsubmit="return confirm('Confirmer la suppression ?')">
+                                        <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ categorie.id) }}">
+                                        <button class="btn btn-sm btn-danger">
+                                            <i class="fas fa-trash"></i>
+                                        </button>
+                                    </form>
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+{% endblock %}

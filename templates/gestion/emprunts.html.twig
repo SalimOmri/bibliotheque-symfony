@@ -1,0 +1,60 @@
+{% extends 'admin/base.html.twig' %}
+
+{% block title %}{{ titre }}{% endblock %}
+
+{% block body %}
+    <h1 class="h3 mb-4 text-gray-800">{{ titre }}</h1>
+
+    <div class="card shadow">
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-bordered datatable">
+                    <thead>
+                        <tr>
+                            <th>Livre</th>
+                            <th>Étudiant</th>
+                            <th>Emprunté le</th>
+                            <th>Retour prévu</th>
+                            <th>Retourné le</th>
+                            <th>État</th>
+                            <th class="no-sort">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for emprunt in emprunts %}
+                            {% set retourne = emprunt.dateRetourEffective is not null %}
+                            {% set enRetard = not retourne and emprunt.dateRetourPrevue < date() %}
+                            <tr class="{{ enRetard ? 'table-danger' : '' }}">
+                                <td>{{ emprunt.livre.titre }}</td>
+                                <td>{{ emprunt.etudiant.prenom }} {{ emprunt.etudiant.nom }}</td>
+                                <td>{{ emprunt.dateEmprunt|date('d/m/Y H:i') }}</td>
+                                <td>{{ emprunt.dateRetourPrevue|date('d/m/Y') }}</td>
+                                <td>{{ retourne ? emprunt.dateRetourEffective|date('d/m/Y H:i') : '—' }}</td>
+                                <td>
+                                    {% if retourne %}
+                                        <span class="badge badge-success">Retourné</span>
+                                    {% elseif enRetard %}
+                                        <span class="badge badge-danger">En retard</span>
+                                    {% else %}
+                                        <span class="badge badge-primary">En cours</span>
+                                    {% endif %}
+                                </td>
+                                <td>
+                                    {% if not retourne %}
+                                        <form method="post" action="{{ path('gestion_retour', {id: emprunt.id}) }}"
+                                              onsubmit="return confirm('Enregistrer le retour ?')">
+                                            <input type="hidden" name="_token" value="{{ csrf_token('retour' ~ emprunt.id) }}">
+                                            <button class="btn btn-sm btn-primary">
+                                                <i class="fas fa-undo"></i> Enregistrer le retour
+                                            </button>
+                                        </form>
+                                    {% endif %}
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+{% endblock %}

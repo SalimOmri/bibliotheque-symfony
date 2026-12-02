@@ -1,0 +1,17 @@
+ai:
+    # see https://symfony.com/doc/current/ai/components/platform.html
+    platform:
+        ollama:
+            endpoint: '%env(OLLAMA_HOST_URL)%'
+    agent:
+        catalogue:
+            platform: 'ai.platform.ollama'
+            model: 'llama3.2'
+            tools: false
+        recommandation:
+            platform: 'ai.platform.ollama'
+            model: 'llama3.2'
+            tools: false
+
+    # see https://symfony.com/doc/current/ai/components/store.html
+    store:
