@@ -16,7 +16,7 @@ Application web développée avec **Symfony** pour gérer une bibliothèque univ
 - Consulter la liste des **utilisateurs**.
 - **Assistant IA d'analyse du catalogue** (questions en langage naturel).
 
-### 🎓 Étudiant (`ROLE_ETUDIANT`)
+### Étudiant (`ROLE_ETUDIANT`)
 - Consulter le catalogue avec la disponibilité de chaque livre.
 - Rechercher par **titre, catégorie, auteur ou éditeur**.
 - **Réserver** un livre : la réservation est **annulée automatiquement après 24 h** si le livre n'est pas emprunté.
