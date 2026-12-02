@@ -1,4 +1,4 @@
-# Bibliothèque ISET — Gestion de bibliothèque et emprunt de livres
+# Bibliothèque ISET - Gestion de bibliothèque et emprunt de livres
 
 Application web développée avec **Symfony** pour gérer une bibliothèque universitaire : catalogue de livres, réservations, emprunts et retours, avec deux espaces (agent de bibliothèque et étudiant) et un **agent IA** intégré via `symfony/ai-bundle`.
 
