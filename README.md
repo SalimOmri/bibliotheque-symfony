@@ -49,8 +49,8 @@ PHP 8.3+, Composer, Symfony CLI, MySQL/MariaDB (par exemple XAMPP) et, pour les 
 
 ```bash
 # 1. Récupérer le projet
-git clone https://github.com/<votre-compte>/<votre-depot>.git
-cd <votre-depot>
+git clone https://github.com/SalimOmri/bibliotheque-symfony.git
+cd bibliotheque-symfony
 
 # 2. Installer les dépendances
 composer install
